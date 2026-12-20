@@ -1,6 +1,6 @@
 # k-etl-quality
 
-K0753 · 数据质量检查 · **v0.1.0** · K `>=0.8.5` · [MIT](LICENSE) · [生态目录](https://github.com/kense-labs/kense/tree/main/ecosystem)
+K0753 · 数据质量检查 · **v0.1.1** · K `>=0.8.5` · [MIT](LICENSE) · [生态目录](https://github.com/kense-labs/kense/tree/main/ecosystem)
 
 数据质量门禁校验器，检测批记录值域 [lo, hi] 违规数并在超过 max_errors 时阻断批次提交。
 
@@ -11,7 +11,7 @@ K0753 · 数据质量检查 · **v0.1.0** · K `>=0.8.5` · [MIT](LICENSE) · [�
 在消费项目运行以下命令安装并锁定兼容版本，随后在源码中 `import etl_quality;`：
 
 ```sh
-k add kense-labs/k-etl-quality --version "^0.1.0"
+k add kense-labs/k-etl-quality --version "^0.1.1"
 k lock
 k audit
 ```
