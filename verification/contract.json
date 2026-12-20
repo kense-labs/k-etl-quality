@@ -1,0 +1,8 @@
+{
+  "scope": "数据质量门禁校验器，检测批记录值域 [lo, hi] 违规数并在超过 max_errors 时阻断批次提交。",
+  "domain": "允许最大错误数 0..2 与 3 行有效/越界组合共 24 组质量门禁。",
+  "mutant": [
+    "    if bad_rows > max_errors {",
+    "    if bad_rows >= max_errors {"
+  ]
+}
