@@ -1,7 +1,7 @@
 namespace etl_quality;
 
 import std;
-import .internal.core;
+import .internal.etl_quality_core;
 
 struct QualityReport {
     ok:         bool = false,
@@ -23,7 +23,7 @@ fn validate_rows(vals: const i64[:], n: i64, lo: i64, hi: i64, max_errors: i64) 
     var good:     i64 = 0;
     var bad_rows: i64 = 0;
     for i in 0..n {
-        if core::in_range(vals[i], lo, hi) { good += 1; } else { bad_rows += 1; }
+        if etl_quality_core::in_range(vals[i], lo, hi) { good += 1; } else { bad_rows += 1; }
     }
     if bad_rows > max_errors {
         return QualityReport { ok: false, rc: 2, valid_rows: good, bad_rows: bad_rows };
