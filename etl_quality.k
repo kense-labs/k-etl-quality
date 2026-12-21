@@ -10,13 +10,13 @@ struct QualityReport {
     bad_rows:   i64  = 0,
 }
 
-fn quality_diagnostic(rc: i64) -> const u8[:] {
+inline fn quality_diagnostic(rc: i64) -> const u8[:] {
     if rc == 0 { return "ok"; }
     if rc == 1 { return "invalid range or error budget"; }
     return "data quality threshold exceeded";
 }
 
-fn validate_rows(vals: const i64[:], n: i64, lo: i64, hi: i64, max_errors: i64) -> QualityReport {
+inline fn validate_rows(vals: const i64[:], n: i64, lo: i64, hi: i64, max_errors: i64) -> QualityReport {
     if n <= 0 || n > vals.len || lo > hi || max_errors < 0 {
         return QualityReport { ok: false, rc: 1, valid_rows: 0, bad_rows: 0 };
     }
